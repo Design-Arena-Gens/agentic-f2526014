@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باب اسفنجی در حال فیلم دیدن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .title {
+            color: white;
+            font-size: 2.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cinema-room {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            height: 600px;
+            background: linear-gradient(to bottom, #1a1a2e 0%, #0f0f1e 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .screen {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 45%;
+            background: #000;
+            border: 10px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255,255,255,0.1);
+        }
+
+        .movie-content {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f7b731);
+            background-size: 400% 400%;
+            animation: moviePlay 8s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .projector-light {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 350px;
+            background: linear-gradient(to bottom,
+                rgba(255,255,255,0.3) 0%,
+                rgba(255,255,255,0.1) 50%,
+                rgba(255,255,255,0) 100%);
+            filter: blur(20px);
+            animation: projectorFlicker 0.1s infinite;
+            z-index: 1;
+        }
+
+        .spongebob {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            animation: excited 2s ease-in-out infinite;
+        }
+
+        .body {
+            width: 120px;
+            height: 140px;
+            background: #ffed4e;
+            border: 4px solid #000;
+            border-radius: 10px;
+            position: relative;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.1) 8px, rgba(0,0,0,0.1) 10px),
+                repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,0.1) 8px, rgba(0,0,0,0.1) 10px);
+        }
+
+        .eyes {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .eye {
+            width: 35px;
+            height: 45px;
+            background: white;
+            border: 3px solid #000;
+            border-radius: 50%;
+            position: relative;
+            animation: blink 3s infinite;
+        }
+
+        .pupil {
+            width: 12px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: lookAtScreen 4s ease-in-out infinite;
+        }
+
+        .mouth {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 25px;
+            border: 3px solid #000;
+            border-top: none;
+            border-radius: 0 0 50px 50px;
+            background: #fff;
+            animation: smile 2s ease-in-out infinite;
+        }
+
+        .teeth {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2px;
+        }
+
+        .tooth {
+            width: 8px;
+            height: 10px;
+            background: white;
+            border: 1px solid #000;
+            border-top: none;
+        }
+
+        .arms {
+            position: absolute;
+            bottom: 40px;
+        }
+
+        .arm {
+            width: 60px;
+            height: 8px;
+            background: #ffed4e;
+            border: 2px solid #000;
+            border-radius: 5px;
+            position: absolute;
+        }
+
+        .arm.left {
+            left: -50px;
+            top: 0;
+            transform: rotate(-20deg);
+            animation: armLeft 1s ease-in-out infinite;
+        }
+
+        .arm.right {
+            right: -50px;
+            top: 0;
+            transform: rotate(20deg);
+            animation: armRight 1s ease-in-out infinite;
+        }
+
+        .legs {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 30px;
+        }
+
+        .leg {
+            width: 8px;
+            height: 30px;
+            background: #ffed4e;
+            border: 2px solid #000;
+            border-radius: 5px;
+        }
+
+        .shoe {
+            width: 25px;
+            height: 12px;
+            background: #000;
+            border-radius: 50%;
+            margin-top: -2px;
+            margin-left: -8px;
+        }
+
+        .popcorn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent 40%, #e74c3c 40%);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .popcorn-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f9e79f;
+            border-radius: 50%;
+            border: 1px solid #f4d03f;
+        }
+
+        .popcorn-piece:nth-child(1) { top: 5px; left: 10px; }
+        .popcorn-piece:nth-child(2) { top: 8px; left: 25px; }
+        .popcorn-piece:nth-child(3) { top: 3px; left: 35px; }
+        .popcorn-piece:nth-child(4) { top: 15px; left: 15px; }
+        .popcorn-piece:nth-child(5) { top: 12px; left: 30px; }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes moviePlay {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes excited {
+            0%, 100% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { height: 45px; }
+            95% { height: 5px; }
+        }
+
+        @keyframes lookAtScreen {
+            0%, 100% { top: 55%; }
+            50% { top: 45%; }
+        }
+
+        @keyframes smile {
+            0%, 100% { width: 50px; }
+            50% { width: 55px; }
+        }
+
+        @keyframes armLeft {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(-30deg); }
+        }
+
+        @keyframes armRight {
+            0%, 100% { transform: rotate(20deg); }
+            50% { transform: rotate(30deg); }
+        }
+
+        @keyframes projectorFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .cinema-room {
+                height: 500px;
+            }
+
+            .spongebob {
+                transform: translateX(-50%) scale(0.8);
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">🎬 باب اسفنجی در حال فیلم دیدن 🍿</h1>
+
+    <div class="cinema-room">
+        <div class="stars" id="stars"></div>
+        <div class="projector-light"></div>
+
+        <div class="screen">
+            <div class="movie-content">
+                🎥 فیلم 🎬
+            </div>
+        </div>
+
+        <div class="spongebob">
+            <div class="body">
+                <div class="eyes">
+                    <div class="eye">
+                        <div class="pupil"></div>
+                    </div>
+                    <div class="eye">
+                        <div class="pupil"></div>
+                    </div>
+                </div>
+
+                <div class="mouth">
+                    <div class="teeth">
+                        <div class="tooth"></div>
+                        <div class="tooth"></div>
+                    </div>
+                </div>
+
+                <div class="arms">
+                    <div class="arm left"></div>
+                    <div class="arm right"></div>
+                </div>
+            </div>
+
+            <div class="legs">
+                <div>
+                    <div class="leg"></div>
+                    <div class="shoe"></div>
+                </div>
+                <div>
+                    <div class="leg"></div>
+                    <div class="shoe"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="popcorn">
+            <div class="popcorn-piece"></div>
+            <div class="popcorn-piece"></div>
+            <div class="popcorn-piece"></div>
+            <div class="popcorn-piece"></div>
+            <div class="popcorn-piece"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create twinkling stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Add interactive movie content changes
+        const movieContent = document.querySelector('.movie-content');
+        const scenes = ['🎥 فیلم 🎬', '⭐ صحنه جالب! ⭐', '😄 خنده دار! 😄', '🎵 موزیک 🎵', '🎭 هیجان انگیز! 🎭'];
+        let sceneIndex = 0;
+
+        setInterval(() => {
+            sceneIndex = (sceneIndex + 1) % scenes.length;
+            movieContent.textContent = scenes[sceneIndex];
+        }, 3000);
+    </script>
+</body>
+</html>
